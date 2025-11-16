@@ -5,30 +5,36 @@
   font-family: "Poppins", sans-serif;
 }
 
-section {
+.banner {
   display: flex;
   align-items: center;
   background-color: black;
+  color: white;
   border-radius: 30px;
-  padding: 0px 0;
+  padding: 30px 0;
   gap: 150px;
-}
-.container {
-  max-width: 1320px;
-  margin: 0 auto;
+  margin: 50px auto;
+
+  overflow: hidden;
 }
 
-section h2 {
-  color: white;
+.container {
+  max-width: 1280px;
+  margin: auto;
+}
+img {
+  max-width: 100%;
+}
+
+.banner h2 {
   font-size: 70px;
   font-weight: bold;
   line-height: 70px;
 }
-section p {
-  color: white;
+.banner p {
   font-size: 16px;
   margin: 15px 0;
-  width: 400px;
+  max-width: 65%;
 }
 .bttn {
   background-color: #dd0000;
@@ -39,12 +45,15 @@ section p {
   font-weight: bold;
 }
 .banner-left {
-  padding-left: 100px;
+  padding-left: 25px;
+  flex: 1;
 }
-.banner-right,
-img {
+.banner-right {
+  flex: 1;
+}
+
+.banner-right img {
   display: block;
-  height: 550px;
 }
 
 /* upcoming match */
@@ -54,6 +63,7 @@ img {
   display: flex;
 
   padding: 50px 0;
+  gap: 30px;
 }
 .upcoming-match-left {
   background-color: black;
@@ -67,6 +77,9 @@ img {
 }
 .upcoming-match-right {
   flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 .upcoming-match-left .bttn:nth-child(1),
 .upcoming-match-left .bttn:nth-child(2) {
@@ -102,4 +115,54 @@ img {
 }
 .upcoming-match-right .card .card-body {
   padding: 20px;
+}
+
+@media (max-width: 992px) {
+  .banner h2 {
+    color: white;
+    font-size: 50px;
+    line-height: 50px;
+  }
+  /* upcoming matches */
+  .upcoming-match {
+    flex-direction: column;
+  }
+  .upcoming-match-left {
+    flex-direction: row;
+    width: 100%;
+    background-color: transparent;
+  }
+  .upcoming-match-left > * {
+    flex: 1;
+  }
+  .upcoming-match-left .bttn {
+    border: 1px solid rgba(232, 232, 232, 1);
+  }
+  .upcoming-match-right {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .banner {
+    flex-direction: column;
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+  .banner .banner-right {
+    margin-top: -130px;
+  }
+  .banner .banner-left p {
+    margin: auto;
+  }
+  .banner .banner-left button {
+    margin-left: 90px;
+    margin-top: 10px;
+  }
+  .upcoming-match .upcoming-match-left {
+    flex-direction: column;
+  }
+  .upcoming-match-right {
+    grid-template-columns: 1fr;
+    margin: 10px;
+  }
 }
